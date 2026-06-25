@@ -1,0 +1,19 @@
+services:
+  cassandra:
+    image: cassandra:latest
+    container_name: activity_cassandra
+    ports:
+      - "9042:9042"        # CQL native transport port
+    environment:
+      - CASSANDRA_CLUSTER_NAME=ActivityCluster
+      - CASSANDRA_DC=datacenter1
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+    healthcheck:
+      test: ["CMD", "cqlsh", "-e", "describe keyspaces"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+
+volumes:
+  cassandra_data:
